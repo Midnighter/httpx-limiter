@@ -61,7 +61,7 @@ docs = [
 ]
 tests = ["anyio", "pytest", "pytest-cov", "pytest-raises"]
 # Pinned exactly so that CI and local development audit with the same zizmor.
-workflows = ["zizmor ==1.32.0"]
+workflows = ["zizmor ==1.33.1"]
 
 ################################################################################
 # Tool Configuration
