@@ -3,10 +3,10 @@
 #
 # [constraints] requirements/requirements-dev.txt (SHA256: 182772f85c8b84ffd7683cb5468d33d80ed4b1be5a0b8409ca50843cdabf17fc)
 #
-# - zizmor==1.32.0
+# - zizmor==1.33.1
 #
 
-zizmor==1.32.0 \
+zizmor==1.33.1 \
     --hash=sha256:0a999c98015becd9f69919ce01febadfb1c2be9b8ec2ce9ef7eb13ff23ba8eba \
     --hash=sha256:0cdd38fca6eb34ceb567548548d706332e3535ea66894b9168c048e03207b68c \
     --hash=sha256:3f404b26791ed06a5ea9eaa0bfd5b973fc5228bac7db8b3c5ec7f0c7ad2ed16d \
