@@ -235,9 +235,9 @@ pygments==2.21.0 \
     # via
     #   -c requirements/requirements-dev.txt
     #   pytest
-pyrate-limiter==4.5.1 \
-    --hash=sha256:7f03c6a9235b00a4ba3c7b1e8cb6b23fbacc9d40b09f326220917a12ef22cc09 \
-    --hash=sha256:bb8dd2926b0679e4ada6629a865e85daa5599268f930c61a8992dafa8bf3ba0d
+pyrate-limiter==4.6.0 \
+    --hash=sha256:9530258e021193e776ff348a95106c88569e033fa43248e5fc484959ae9d4b40 \
+    --hash=sha256:d8275519d0c8466c6fec956d804d893355afce23ffeec2b21c88b8c9930941a6
     # via
     #   -c requirements/requirements-dev.txt
     #   hatch.envs.documentation-tests.py3.11
