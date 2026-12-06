@@ -153,11 +153,10 @@ hatch run audit:check                      # pip-audit
 hatch run workflows:check                  # zizmor, pinned in pyproject.toml
 ```
 
-The zizmor workflow runs only on pull requests to `main` that change
-`.github/workflows/`. Without a token zizmor skips its online audits, which CI
-runs, so check workflow changes with `GH_TOKEN=$(gh auth token) hatch run
-workflows:check`. Any finding fails CI. Ask before suppressing one with
-`# zizmor: ignore[...]`.
+The zizmor workflow runs on every pull request to `main`. Without a token zizmor
+skips its online audits, which CI runs, so check workflow changes with
+`GH_TOKEN=$(gh auth token) hatch run workflows:check`. Any finding fails CI. Ask
+before suppressing one with `# zizmor: ignore[...]`.
 
 Other command pitfalls:
 
