@@ -174,9 +174,9 @@ httpcore==1.0.9 \
     # via
     #   -c requirements/requirements-dev.txt
     #   httpx
-httpcore2==2.16.2 \
-    --hash=sha256:16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a \
-    --hash=sha256:6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2
+httpcore2==2.17.0 \
+    --hash=sha256:72e3674317e5d6bdfc4ca5ea52e4b05302b0b185f95eecfb7dd9399230c51a6f \
+    --hash=sha256:cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040
     # via
     #   -c requirements/requirements-dev.txt
     #   httpx2
@@ -186,9 +186,9 @@ httpx==0.29.0 \
     # via
     #   -c requirements/requirements-dev.txt
     #   hatch.envs.acceptance-tests.py3.11
-httpx2==2.16.2 \
-    --hash=sha256:748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574 \
-    --hash=sha256:f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5
+httpx2==2.17.0 \
+    --hash=sha256:4345a932391496a082b65929f72260dbc9ce5cd2d21bcb28d00f0569935a6eb1 \
+    --hash=sha256:807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f
     # via
     #   -c requirements/requirements-dev.txt
     #   hatch.envs.acceptance-tests.py3.11
