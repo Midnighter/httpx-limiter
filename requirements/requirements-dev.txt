@@ -3,7 +3,7 @@
 #
 # - zensical~=0.1.1
 # - mkdocstrings-python~=2.0
-# - mike @ git+https://github.com/squidfunk/mike.git
+# - mike @ git+https://github.com/squidfunk/mike.git@e9dd7df82f877eaadc2ee07047da36c45f6772ea
 # - pydoclint
 # - ruff
 # - anyio
@@ -19,7 +19,7 @@
 # - pyrate-limiter~=4.0
 # - zensical~=0.1.1
 # - mkdocstrings-python~=2.0
-# - mike @ git+https://github.com/squidfunk/mike.git
+# - mike @ git+https://github.com/squidfunk/mike.git@e9dd7df82f877eaadc2ee07047da36c45f6772ea
 # - pydoclint
 # - ruff
 # - anyio
@@ -589,7 +589,7 @@ mergedeep==1.3.4 \
     # via
     #   mkdocs
     #   mkdocs-get-deps
-mike @ git+https://github.com/squidfunk/mike.git@2d4ad799442f4592db8ad53b179bfb33db8c69ac
+mike @ git+https://github.com/squidfunk/mike.git@e9dd7df82f877eaadc2ee07047da36c45f6772ea
     # via hatch.envs.dev
 mkdocs==1.6.1 \
     --hash=sha256:7b432f01d928c084353ab39c57282f29f92136665bdd6abf7c1ec8d822ef86f2 \
@@ -672,7 +672,9 @@ mypy==2.4.1 \
 mypy-extensions==1.2.0 \
     --hash=sha256:993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768 \
     --hash=sha256:c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51
-    # via mypy
+    # via
+    #   librt
+    #   mypy
 packaging==26.4 \
     --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2 \
     --hash=sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a

@@ -57,7 +57,8 @@ types = ["mypy", "ty", "pyrefly"]
 docs = [
     "zensical ~=0.1.1",
     "mkdocstrings-python ~=2.0",
-    "mike @ git+https://github.com/squidfunk/mike.git",
+    # Pinned to a commit so that new upstream commits do not conflict with the lock.
+    "mike @ git+https://github.com/squidfunk/mike.git@e9dd7df82f877eaadc2ee07047da36c45f6772ea",
 ]
 tests = ["anyio", "pytest", "pytest-cov", "pytest-raises"]
 # Pinned exactly so that CI and local development audit with the same zizmor.
