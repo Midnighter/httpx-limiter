@@ -23,32 +23,6 @@ if [[ -z "$(git tag --list | head -n 1)" ]]; then
   step git fetch --quiet --tags origin || echo "    could not fetch tags; continuing"
 fi
 
-# Hatch needs pip in its own environment to install hatch-pip-compile from
-# `tool.hatch.env.requires`. This is a no-op when already installed.
-step uv tool install "hatch==${HATCH_VERSION}" --with pip
-
-# `hatch env create` is a no-op for existing environments, and `hatch run`
-# syncs dependencies, so a stale snapshot only installs what changed. Hatch
-# downloads Python 3.15 itself for the py3.15 environments.
-#
-# hatch-pip-compile may rewrite lockfile headers (e.g. the recorded Python
-# version or constraints hash) without changing pins; leave the checkout clean.
-locks_clean=false
-git diff --quiet -- requirements/ && locks_clean=true
-for env in dev style types docs \
-  unit-tests.py3.11 unit-tests.py3.15 \
-  documentation-tests.py3.11 documentation-tests.py3.15 \
-  acceptance-tests.py3.11 acceptance-tests.py3.15; do
-  step hatch env create "$env"
-done
-if [[ "$locks_clean" == true ]]; then
-  git checkout --quiet -- requirements/
-fi
-
-# The CodeScene CLI for code health checks. It needs no token to install; the
-# CS_ACCESS_TOKEN Amp secret activates it at run time.
-step .codescene/install-cli.sh
-
 # Docker Engine with the Compose and Buildx plugins from Docker's Debian repo.
 # The orb image may already ship the engine without the plugins.
 docker_packages=(docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin)
@@ -111,6 +85,32 @@ fi
 # Pull in the foreground so the images are part of the project snapshot.
 step docker compose pull --quiet
 step sudo systemctl enable --now httpx-limiter-compose.service
+
+# Hatch needs pip in its own environment to install hatch-pip-compile from
+# `tool.hatch.env.requires`. This is a no-op when already installed.
+step uv tool install "hatch==${HATCH_VERSION}" --with pip
+
+# `hatch env create` is a no-op for existing environments, and `hatch run`
+# syncs dependencies, so a stale snapshot only installs what changed. Hatch
+# downloads Python 3.15 itself for the py3.15 environments.
+#
+# hatch-pip-compile may rewrite lockfile headers (e.g. the recorded Python
+# version or constraints hash) without changing pins; leave the checkout clean.
+locks_clean=false
+git diff --quiet -- requirements/ && locks_clean=true
+for env in dev style types docs \
+  unit-tests.py3.11 unit-tests.py3.15 \
+  documentation-tests.py3.11 documentation-tests.py3.15 \
+  acceptance-tests.py3.11 acceptance-tests.py3.15; do
+  step hatch env create "$env"
+done
+if [[ "$locks_clean" == true ]]; then
+  git checkout --quiet -- requirements/
+fi
+
+# The CodeScene CLI for code health checks. It needs no token to install; the
+# CS_ACCESS_TOKEN Amp secret activates it at run time.
+step .codescene/install-cli.sh
 
 # Replace the notes on every run so a stale snapshot picks up edits.
 guidance="$HOME/.config/amp/AGENTS.md"
