@@ -52,9 +52,14 @@ EXAMPLES = [
 BACKENDS_PER_DOCUMENT = {
     "README.md": {"httpx", "httpx2"},
     "docs/tutorial.md": {"httpx", "httpx2"},
+    "docs/how-to/limit-all-requests.md": {"httpx", "httpx2"},
+    "docs/how-to/choose-a-limit-per-request.md": {"httpx", "httpx2"},
     "docs/how-to/adapt-rate-limit.md": {"httpx", "httpx2"},
     "docs/how-to/per-domain-limit.md": {"httpx", "httpx2"},
+    "docs/how-to/enforce-several-rates.md": {"httpx", "httpx2"},
+    "docs/how-to/configure-the-transport.md": {"httpx", "httpx2"},
     "docs/how-to/combine-retries.md": {"httpx", "httpx2"},
+    "docs/how-to/use-both-clients.md": {"httpx", "httpx2"},
 }
 
 

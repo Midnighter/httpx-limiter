@@ -1,5 +1,12 @@
 title: How-To Guides
 nav:
-  - adapt-rate-limit.md
+  - limit-all-requests.md
+  - choose-a-limit-per-request.md
   - per-domain-limit.md
+  - adapt-rate-limit.md
+  - enforce-several-rates.md
+  - configure-the-transport.md
   - combine-retries.md
+  - use-both-clients.md
+  - migrate-from-0.6.md
+  - verify-a-release.md
