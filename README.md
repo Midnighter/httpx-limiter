@@ -80,8 +80,9 @@ from:
 
 -   **Single rate limit only**: Supports only one rate limit at a time
 -   **Lightweight**: Minimal dependencies and simpler configuration
--   **Linear token refresh rate**: As an example, if you set a rate of 2 per second,
-    roughly one token will be added every 500 milliseconds
+-   **Continuous refill**: A leaky bucket that drains continuously. As an example, if
+    you set a rate of 2 per second, requests after a burst of two pass one every 500
+    milliseconds
 
 ```python
 from httpx_limiter import Rate
@@ -96,9 +97,11 @@ limiter = AiolimiterAsyncLimiter.create(Rate.create(magnitude=20))
     10 requests per second _and_ 100 requests per minute
 -   **Flexible configuration**: Comprehensive configuration options
 -   **Multiprocessing dependency**: Current implementation depends on `multiprocessing`
-    which may not be available in all environments, such as pyodide
--   **Stepwise token refresh rate**: As an example, if you set a rate of 2 per second,
-    two token will be added every second
+    which may not be available in all environments, such as Pyodide
+-   **Sliding window**: Each request frees its place one duration after it passed. As
+    an example, if you set a rate of 2 per second, requests after a burst pass in
+    pairs, one pair per second, while requests that were spread out keep their
+    spacing
 
 ```python
 from httpx_limiter import Rate
@@ -150,14 +153,13 @@ async def main():
 ```
 
 > [!IMPORTANT]
-> Due to limitations in the design of the underlying [leaky
-> bucket](https://en.wikipedia.org/wiki/Leaky_bucket) implementation, which is used to
-> implement the rate limiting, the magnitude of **the rate is also the maximum
-> capacity of the bucket**. That means, if you **set a rate that is larger than one, a
-> burst of requests equal to that capacity will be allowed**. If you do not want to
-> allow any bursts, set the magnitude to one, but the duration to the inverse of your
-> desired rate. If you want to allow twenty requests per second, for example, set the
-> magnitude to 1 and the duration to 0.05 seconds.
+> Both rate limiters let at most the magnitude of a rate pass within its duration, so
+> the magnitude of **the rate is also the maximum size of a burst**. That means, if you
+> **set a rate that is larger than one, a burst of requests equal to that magnitude will
+> be allowed**. If you do not want to allow any bursts, set the magnitude to one, but
+> the duration to the inverse of your desired rate. If you want to allow twenty
+> requests per second, for example, set the magnitude to 1 and the duration to 0.05
+> seconds.
 >
 > ```python
 > from httpx_limiter import Rate

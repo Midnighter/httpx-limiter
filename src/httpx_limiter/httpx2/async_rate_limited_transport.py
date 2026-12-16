@@ -34,9 +34,8 @@ class AsyncRateLimitedTransport(httpx2.AsyncBaseTransport):
     """
     Define the asynchronous rate-limited transport.
 
-    This transport consists of a composed transport for handling requests and an
-    implementation of a leaky bucket algorithm in order to rate-limit the number of
-    requests.
+    This transport consists of a composed transport for handling requests and a
+    limiter, which delays each request until the limiter's rate allows another one.
 
     """
 

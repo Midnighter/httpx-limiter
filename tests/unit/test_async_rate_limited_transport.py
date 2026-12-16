@@ -92,13 +92,13 @@ async def test_single_response(
 @pytest.mark.parametrize(
     ("limiter_class", "rate", "request_count", "min_elapsed", "max_elapsed"),
     [
-        # Burst only: all requests fit in initial capacity → completes quickly.
+        # Burst only: the magnitude admits all requests at once → completes quickly.
         (AiolimiterAsyncLimiter, Rate.create(magnitude=2, duration=0.2), 2, 0.0, 0.15),
         (PyrateAsyncLimiter, Rate.create(magnitude=2, duration=0.2), 2, 0.0, 0.2),
-        # Beyond burst: must wait for at least one refill cycle.
+        # Beyond burst: later requests must wait for the limiter at least once.
         (AiolimiterAsyncLimiter, Rate.create(magnitude=2, duration=0.2), 4, 0.15, 0.6),
         (PyrateAsyncLimiter, Rate.create(magnitude=2, duration=0.2), 4, 0.15, 0.8),
-        # Well beyond burst: must wait for multiple refill cycles.
+        # Well beyond burst: later requests must wait for the limiter several times.
         (AiolimiterAsyncLimiter, Rate.create(magnitude=2, duration=0.2), 6, 0.3, 1.0),
         (PyrateAsyncLimiter, Rate.create(magnitude=2, duration=0.2), 6, 0.3, 1.2),
     ],
@@ -122,9 +122,9 @@ async def test_handle_async_request(  # noqa: PLR0913, PLR0917
 ):
     """Test that handled requests are rate-limited."""
     # We submit a fixed number of requests and measure how long they take to complete.
-    # If rate limiting is working, requests beyond the burst capacity must wait for
-    # tokens to replenish. We assert elapsed time falls within a generous range:
-    # the lower bound proves rate limiting is active, and the upper bound guards
+    # If rate limiting is working, requests beyond the magnitude of the rate must wait
+    # until the limiter admits them. We assert elapsed time falls within a generous
+    # range: the lower bound proves rate limiting is active, and the upper bound guards
     # against unexpected hangs.
     transport = http.integration.AsyncRateLimitedTransport(
         limiter=limiter_class.create(rate),
