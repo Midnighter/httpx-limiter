@@ -19,7 +19,7 @@
       
       
       
-        <link rel="prev" href="../how-to/combine-retries/">
+        <link rel="prev" href="../explanation/">
       
       
         <link rel="next" href="../adr/">
@@ -308,6 +308,20 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -354,14 +368,41 @@
   
   
     <li class="md-nav__item">
-      <a href="../how-to/adapt-rate-limit/" class="md-nav__link">
+      <a href="../how-to/limit-all-requests/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  How-To Dynamically Adjust The Rate Limit?
+  How-To Limit All Requests of a Client?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/choose-a-limit-per-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How-To Choose the Rate Limit per Request?
 
     
   </span>
@@ -408,6 +449,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../how-to/adapt-rate-limit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How-To Dynamically Adjust The Rate Limit?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/enforce-several-rates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How-To Enforce Several Rates at Once?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/configure-the-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How-To Configure the Underlying Transport?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../how-to/combine-retries/" class="md-nav__link">
         
   
@@ -428,10 +550,117 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/use-both-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How-To Use Both Clients Together?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/migrate-from-0.6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How-To Migrate from Versions Before 0.7?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/verify-a-release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How-To Verify a Release?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explanation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Explanation
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1526,7 +1755,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1547,15 +1776,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3081,9 +3310,8 @@ context manager protocol.</p>
 
 
         <p>Define the asynchronous rate-limited transport.</p>
-<p>This transport consists of a composed transport for handling requests and an
-implementation of a leaky bucket algorithm in order to rate-limit the number of
-requests.</p>
+<p>This transport consists of a composed transport for handling requests and a
+limiter, which delays each request until the limiter's rate allows another one.</p>
 
 
 
@@ -3999,9 +4227,8 @@ That transport is passed any additional keyword arguments.</p>
 
 
         <p>Define the asynchronous rate-limited transport.</p>
-<p>This transport consists of a composed transport for handling requests and an
-implementation of a leaky bucket algorithm in order to rate-limit the number of
-requests.</p>
+<p>This transport consists of a composed transport for handling requests and a
+limiter, which delays each request until the limiter's rate allows another one.</p>
 
 
 

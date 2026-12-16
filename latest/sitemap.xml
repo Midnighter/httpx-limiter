@@ -19,13 +19,37 @@
         <loc>https://midnighter.github.io/httpx-limiter/latest/api/</loc>
       </url>
       <url>
+        <loc>https://midnighter.github.io/httpx-limiter/latest/explanation/</loc>
+      </url>
+      <url>
         <loc>https://midnighter.github.io/httpx-limiter/latest/how-to/adapt-rate-limit/</loc>
+      </url>
+      <url>
+        <loc>https://midnighter.github.io/httpx-limiter/latest/how-to/choose-a-limit-per-request/</loc>
       </url>
       <url>
         <loc>https://midnighter.github.io/httpx-limiter/latest/how-to/combine-retries/</loc>
       </url>
       <url>
+        <loc>https://midnighter.github.io/httpx-limiter/latest/how-to/configure-the-transport/</loc>
+      </url>
+      <url>
+        <loc>https://midnighter.github.io/httpx-limiter/latest/how-to/enforce-several-rates/</loc>
+      </url>
+      <url>
+        <loc>https://midnighter.github.io/httpx-limiter/latest/how-to/limit-all-requests/</loc>
+      </url>
+      <url>
+        <loc>https://midnighter.github.io/httpx-limiter/latest/how-to/migrate-from-0.6/</loc>
+      </url>
+      <url>
         <loc>https://midnighter.github.io/httpx-limiter/latest/how-to/per-domain-limit/</loc>
+      </url>
+      <url>
+        <loc>https://midnighter.github.io/httpx-limiter/latest/how-to/use-both-clients/</loc>
+      </url>
+      <url>
+        <loc>https://midnighter.github.io/httpx-limiter/latest/how-to/verify-a-release/</loc>
       </url>
       <url>
         <loc>https://midnighter.github.io/httpx-limiter/latest/tutorial/</loc>
