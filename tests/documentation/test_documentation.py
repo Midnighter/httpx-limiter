@@ -17,11 +17,14 @@
 Test code examples in documentation.
 
 We assume that examples in the documentation are at a similar level as acceptance tests.
-Every Python code block runs on its own. Blocks that define an asynchronous `main`
-function are awaited, with the `AsyncHTTPTransport` of both HTTP clients replaced by a
+Every Python code block runs on its own, like an imported module, so that a
+`__main__` guard does not run. Blocks that define an asynchronous `main` function are
+awaited, with the `AsyncHTTPTransport` of both HTTP clients replaced by a
 `MockTransport`, so that requests pass through the documented rate-limited transports
-without touching the network. Which HTTP client an example uses is explicit in its
-imports, and `test_examples_exist_for_both_backends` requires examples for both.
+without touching the network. Blocks that build their own `MockTransport`, such as the
+tutorial's stand-in server, never reach the network either. Which HTTP client an
+example uses is explicit in its imports, and `test_examples_exist_for_both_backends`
+requires examples for both.
 
 """
 
@@ -116,18 +119,18 @@ async def test_document_examples_independently(
 
     Each code block must be completely independent of each other, for example, imports
     must be restated within each block. An asynchronous `main` function is awaited, and
-    when it makes requests, they must have passed through the mock transport of each
-    HTTP client whose integration the block imports.
+    when it makes requests without its own `MockTransport`, they must have passed
+    through the mock transport of each HTTP client whose integration the block imports.
 
     """
-    namespace: dict[str, object] = {"__name__": "__main__"}
+    namespace: dict[str, object] = {"__name__": "documentation_example"}
     exec(block, namespace)  # noqa: S102
 
     main = namespace.get("main")
     if inspect.iscoroutinefunction(main):
         await main()
 
-        if ".get(" in block:
+        if ".get(" in block and "MockTransport" not in block:
             assert set(requests_seen) == _backends_used(block)
 
 
