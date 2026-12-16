@@ -2,5 +2,6 @@ nav:
   - Welcome: index.md
   - Tutorial: tutorial.md
   - how-to
+  - Explanation: explanation.md
   - Reference API: api.md
   - Architecture Decision Log: adr
