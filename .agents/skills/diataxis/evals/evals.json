@@ -1,0 +1,216 @@
+[
+  {
+    "id": "classify-existing-docs",
+    "prompt": "I have a docs/ folder with getting-started.md, api.md, and architecture.md. Can you organize them using Diataxis?",
+    "expected_output": "Classifies each file into a Diataxis category and presents a classification table",
+    "assertions": [
+      "presents a classification table with columns for file, category, and notes",
+      "identifies getting-started.md as a Tutorial or How-to guide",
+      "identifies api.md as Reference",
+      "identifies architecture.md as Explanation",
+      "asks the user before making any changes"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md"
+    ]
+  },
+  {
+    "id": "no-docs-exist",
+    "prompt": "My project has no documentation at all. Help me set up docs using Diataxis.",
+    "expected_output": "Proposes a Diataxis-aligned directory structure from scratch",
+    "assertions": [
+      "proposes a docs structure with tutorials, how-to, explanation, and reference directories",
+      "suggests specific pages to create based on common needs",
+      "presents a gap analysis checklist",
+      "asks the user before creating any files"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md",
+      "skills/diataxis/references/templates.md"
+    ]
+  },
+  {
+    "id": "mixed-content-detection",
+    "prompt": "My README.md has a quick start guide, API reference table, and architecture overview all in one file. How should I split it?",
+    "expected_output": "Identifies the mixed content and suggests splitting into separate Diataxis categories",
+    "assertions": [
+      "identifies at least three categories mixed in the file",
+      "suggests splitting the quick start into a tutorial or how-to guide",
+      "suggests moving the API table to a reference page",
+      "suggests moving architecture content to an explanation page",
+      "does not suggest deleting any content"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md"
+    ]
+  },
+  {
+    "id": "small-project-pragmatism",
+    "prompt": "I have a tiny CLI tool with just a README. Should I restructure everything into Diataxis?",
+    "expected_output": "Advises that Diataxis may be overkill for a small project",
+    "assertions": [
+      "acknowledges the project is small",
+      "does not force the full Diataxis structure",
+      "suggests pragmatic improvements rather than a complete restructure",
+      "may suggest keeping a single README if it covers everything well"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md"
+    ]
+  },
+  {
+    "id": "adapt-to-existing-tooling",
+    "prompt": "I use MkDocs for my documentation. Can you help me reorganize my docs following Diataxis?",
+    "expected_output": "Proposes a Diataxis structure compatible with MkDocs conventions",
+    "assertions": [
+      "mentions adapting to MkDocs conventions",
+      "suggests updating mkdocs.yml navigation configuration",
+      "proposes a directory structure compatible with MkDocs",
+      "does not ignore the existing tooling"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md"
+    ]
+  },
+  {
+    "id": "tutorial-vs-howto-distinction",
+    "prompt": "What's the difference between a tutorial and a how-to guide in Diataxis? I have a page called 'Getting Started' and I'm not sure which category it belongs to.",
+    "expected_output": "Explains the distinction using the compass model and helps classify the page",
+    "assertions": [
+      "explains that tutorials are learning-oriented (action + acquisition) and how-to guides are task-oriented (action + application)",
+      "mentions tutorials teach while how-to guides direct",
+      "mentions that tutorials are complete end-to-end while how-to guides start at reasonable points",
+      "asks about the page content to help classify it",
+      "does not arbitrarily assign a category without understanding the content"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md",
+      "skills/diataxis/references/compass.md",
+      "skills/diataxis/references/tutorials.md",
+      "skills/diataxis/references/how-to-guides.md"
+    ]
+  },
+  {
+    "id": "gap-analysis",
+    "prompt": "I have API reference docs and a tutorial, but nothing else. What am I missing according to Diataxis?",
+    "expected_output": "Identifies missing how-to guides and explanation content",
+    "assertions": [
+      "identifies that how-to guides are missing",
+      "identifies that explanation content is missing",
+      "presents a gap checklist showing covered and missing categories",
+      "suggests specific pages to create for the missing categories"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md",
+      "skills/diataxis/references/templates.md"
+    ]
+  },
+  {
+    "id": "compass-classification",
+    "prompt": "I have a page that explains how our authentication system works, discusses why we chose OAuth over SAML, and includes the configuration reference at the bottom. How should I handle this?",
+    "expected_output": "Uses the compass to identify mixed content and suggests splitting into explanation and reference",
+    "assertions": [
+      "identifies the page as mixing explanation and reference content",
+      "applies the compass dimensions (action/cognition, acquisition/application) to classify content",
+      "suggests splitting the 'why OAuth' discussion into an explanation page",
+      "suggests moving the configuration reference to a separate reference page",
+      "preserves all existing content"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md",
+      "skills/diataxis/references/compass.md"
+    ]
+  },
+  {
+    "id": "tutorial-writing-guidance",
+    "prompt": "I need to write a tutorial for my library. What are the key principles I should follow?",
+    "expected_output": "Provides detailed tutorial writing guidance from the references",
+    "assertions": [
+      "mentions showing the destination upfront",
+      "mentions delivering visible results early and often",
+      "mentions minimising explanation in tutorials",
+      "mentions focusing on concrete steps over abstract concepts",
+      "mentions the importance of reliability — every step must work as described"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md",
+      "skills/diataxis/references/tutorials.md"
+    ]
+  },
+  {
+    "id": "reference-writing-guidance",
+    "prompt": "I'm writing API reference docs. How do I make them follow Diataxis principles?",
+    "expected_output": "Provides detailed reference writing guidance emphasizing austerity and structure",
+    "assertions": [
+      "mentions that reference should describe and only describe",
+      "mentions mirroring the structure of the code or API",
+      "mentions adopting standard, consistent patterns",
+      "warns against mixing instruction or explanation into reference",
+      "suggests linking out to how-to guides and explanation pages instead"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md",
+      "skills/diataxis/references/reference.md"
+    ]
+  },
+  {
+    "id": "quality-assessment",
+    "prompt": "My docs are well-organized into Diataxis categories but they still feel off. What might be wrong?",
+    "expected_output": "Discusses quality dimensions beyond structure",
+    "assertions": [
+      "mentions that Diataxis facilitates quality but cannot guarantee it",
+      "references functional quality dimensions like accuracy, completeness, and consistency",
+      "references deep quality markers like flow and anticipating the user",
+      "suggests checking for specific quality issues beyond just categorization"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md",
+      "skills/diataxis/references/quality.md"
+    ]
+  },
+  {
+    "id": "respect-prior-reclassification",
+    "prompt": "I have a docs/reference/troubleshooting.md file. Git history shows commit 'docs(diataxis): reclassify troubleshoot as reference' that moved it from how-to/ to reference/. Should I move it back to how-to?",
+    "expected_output": "Respects the prior deliberate reclassification and does not recommend moving the file",
+    "assertions": [
+      "acknowledges the prior deliberate reclassification commit",
+      "does not recommend moving the file back to how-to",
+      "explains that the prior decision reflects a judgment that should be respected",
+      "suggests only revisiting if the user explicitly wants to reconsider"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md"
+    ]
+  },
+  {
+    "id": "troubleshooting-boundary-case",
+    "prompt": "I have a troubleshooting page with a table of symptoms, causes, and fixes. Is it Reference or How-to?",
+    "expected_output": "Classifies a lookup-style troubleshooting page as Reference",
+    "assertions": [
+      "identifies the page as Reference based on its lookup structure",
+      "explains that the format (structured lookup table) determines the category, not the subject matter",
+      "distinguishes from a step-by-step diagnostic walkthrough which would be How-to",
+      "mentions that troubleshooting is a boundary case where the compass alone is insufficient"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md",
+      "skills/diataxis/references/reference.md",
+      "skills/diataxis/references/how-to-guides.md"
+    ]
+  },
+  {
+    "id": "diagnostic-walkthrough-boundary-case",
+    "prompt": "I have a troubleshooting page that walks the reader through a diagnostic process: 'First check the logs, then verify the config, then test the connection.' Is it Reference or How-to?",
+    "expected_output": "Classifies a step-by-step diagnostic page as How-to",
+    "assertions": [
+      "identifies the page as How-to based on its sequential, goal-oriented structure",
+      "explains that step-by-step diagnostic processes are action-oriented and application-oriented",
+      "distinguishes from a lookup table of symptoms and fixes which would be Reference",
+      "applies the compass correctly: action + application = How-to"
+    ],
+    "files": [
+      "skills/diataxis/SKILL.md",
+      "skills/diataxis/references/how-to-guides.md"
+    ]
+  }
+]

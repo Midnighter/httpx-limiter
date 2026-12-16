@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "diataxis": {
+      "commit": "1407604174c03ff3894131d1f7f00862aba50236",
+      "computedHash": "ee705eb2199da1f9eda5e2208d28d7e2acf8b9386fa7a1012cb519232ac53b46",
+      "skillPath": "skills/diataxis/SKILL.md",
+      "source": "rlespinasse/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
