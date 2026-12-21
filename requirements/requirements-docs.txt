@@ -332,9 +332,9 @@ pathspec==1.1.1 \
     #   -c requirements/requirements-dev.txt
     #   mkdocs
     #   zensical
-platformdirs==4.14.10 \
-    --hash=sha256:07e98f10d92bf06a67da3ed7c0ddaf972b44d2325294e42e63bf7ac56eb98207 \
-    --hash=sha256:4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0
+platformdirs==4.15.0 \
+    --hash=sha256:163c3011ee2daaa9d328c98cbab692058fc4e2e1a87493ce6297cb799624cfd7 \
+    --hash=sha256:9eec30ef2018b9ce6c5644a64c9d87b3dbc2329dd759747bc61e5683238971c4
     # via
     #   -c requirements/requirements-dev.txt
     #   mkdocs-get-deps
