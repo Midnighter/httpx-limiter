@@ -222,6 +222,10 @@ an untracked `requirements/requirements-default.txt`; delete it.
 - Packages that pin each other exactly (`httpx2` and `httpcore2`, `zensical` and
   `zensical-ui`) need a `groups:` entry in `.github/dependabot.yml`, or their
   separate updates fail.
+- `rerun-unclaimed-macos-jobs.yml` reruns CI's macOS jobs that no hosted runner
+  claimed (cancelled without steps) on pull requests from this repository's
+  branches, up to 10 attempts; it skips forks. To check one run by hand, use
+  `.github/scripts/rerun-unclaimed-macos-jobs.sh --dry-run RUN_ID ATTEMPT PR_NUMBER`.
 
 ## Changes and releases
 
