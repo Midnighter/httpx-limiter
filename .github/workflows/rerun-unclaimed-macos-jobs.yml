@@ -1,0 +1,38 @@
+name: Rerun Unclaimed macOS Jobs
+
+on:
+  # Runs this file from the default branch with a write token, so the job checks
+  # out only the default branch's scripts and never runs pull request code.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: ["CI"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  rerun:
+    # Failed CI runs of pull requests from branches of this repository only. A
+    # fork's pull request controls its own workflow files, so forks are rerun by
+    # hand.
+    if: >-
+      github.event.workflow_run.event == 'pull_request'
+      && github.event.workflow_run.conclusion == 'failure'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Rerun macOS jobs that no runner claimed
+        run: .github/scripts/rerun-unclaimed-macos-jobs.sh "$RUN_ID" "$RUN_ATTEMPT" "$PR_NUMBER"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
