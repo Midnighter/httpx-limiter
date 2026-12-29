@@ -611,9 +611,9 @@ mkdocstrings==1.0.8 \
     --hash=sha256:4b03ed2b863009f1153f0d04aacb22a85b92afc28a0636d85717c92eecca638c \
     --hash=sha256:b50fc326230906425c82ee9ec59b80e5db00892b2b593d4d0b841a0d4acf537b
     # via mkdocstrings-python
-mkdocstrings-python==2.0.11 \
-    --hash=sha256:12d9b8bb1ccdb160a220a771a169300b788e8af5ad6456a0b8aeabbb103d42b2 \
-    --hash=sha256:86ba14ea584a838e144b40d131b0780452e8abee57d90db6c84c9a9ac114c527
+mkdocstrings-python==2.0.12 \
+    --hash=sha256:e983ee49a59af73381ad53dac9a0b0beb298967165238d4b2f620f12e02c8667 \
+    --hash=sha256:e9d2a8dde9adb48351a76f026a5e3cccfacd83b300a255b1e683f7876be70fb7
     # via hatch.envs.dev
 mypy==2.5.0 \
     --hash=sha256:066e84a9c585c585a0dae979d77b1312d0deac510bf10356ee6aed7581a60253 \
