@@ -19,9 +19,9 @@ docstring-parser-fork==0.0.16 \
     # via
     #   -c requirements/requirements-dev.txt
     #   pydoclint
-pydoclint==0.12.0 \
-    --hash=sha256:28f5763a865cb19b54883dfe68b05b01d2c2fc2e8d59dcf424cc345bc976a689 \
-    --hash=sha256:ac061ae24381547e41d5a45044a1f88c87a54541b67ec959bd5160c69256482c
+pydoclint==0.12.1 \
+    --hash=sha256:57db9d1cb6adcca5abc861b56bb0acefbf4fe49346ef15b28f9dfff3e641bc9e \
+    --hash=sha256:b4db1244f981ca5ea4658d7969861dd8090a5ea0fd7a72bcff0bd9c15095fdcf
     # via
     #   -c requirements/requirements-dev.txt
     #   hatch.envs.style
